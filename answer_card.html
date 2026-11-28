@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>译席 · 听测答题卡 v1.1</title>
+<style>
+  :root { --ink:#1A2E26; --mut:#6F8179; --brand:#1E4D3B; --amber:#C98A1E; --line:#DEE8E2; }
+  body { font-family: "Microsoft YaHei", sans-serif; color: var(--ink); margin: 0; background: #F4F7F5; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; color: var(--brand); }
+  .sub { color: var(--mut); font-size: 13px; margin-bottom: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-bottom: 14px; }
+  .q { font-size: 15px; font-weight: bold; margin: 0 0 8px; }
+  .opt { font-size: 14px; line-height: 1.9; }
+  .opt label { cursor: pointer; }
+  .seg-tag { font-size: 13px; color: var(--amber); font-weight: bold; margin-bottom: 10px; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; align-items: center; }
+  .row label { color: var(--mut); }
+  input[type=text], select, textarea { font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; font-family: inherit; }
+  textarea { width: 100%; box-sizing: border-box; min-height: 60px; }
+  .scale { display: flex; gap: 6px; }
+  .scale label { cursor: pointer; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font-size: 14px; }
+  .scale input { display: none; }
+  .scale input:checked + span { color: #fff; }
+  .scale label:has(input:checked) { background: var(--brand); border-color: var(--brand); }
+  button { font-size: 15px; padding: 8px 18px; border: 1px solid var(--brand); background: var(--brand); color: #fff; border-radius: 6px; cursor: pointer; }
+  #out { width: 100%; box-sizing: border-box; min-height: 74px; margin-top: 10px; font-size: 13px; }
+  .warn { color: #9A3B3B; font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>译席 · 听测答题卡 v1.1</h1>
+  <div class="sub">听完每段立即作答，不重听。本卡不显示对错，由指导员统一批改。</div>
+
+  <div class="card">
+    <div class="row">
+      <label>编号（主试发）</label><input type="text" id="no" size="6">
+      <label>年级</label>
+      <select id="grade"><option>大一</option><option>大二</option><option>大三</option><option>大四及以上</option><option>研究生</option></select>
+      <label>段1条件</label>
+      <select id="c1"><option value="">—</option><option value="B">B</option><option value="C">C</option></select>
+      <label>段2条件</label>
+      <select id="c2"><option value="">—</option><option value="B">B</option><option value="C">C</option></select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="seg-tag">段 1</div>
+    <p class="q">Q1. 结构映射是同构或恒等时，得到的谱叫什么？</p>
+    <div class="opt" id="q1"><label><input type="radio" name="q1" value="A">A. Ω-谱</label>　　<label><input type="radio" name="q1" value="B">B. 悬置谱（suspension spectrum）</label>　　<label><input type="radio" name="q1" value="C">C. 环谱</label></div>
+    <p class="q">Q2. 讲者说这类谱的著名例子是什么？</p>
+    <div class="opt" id="q2"><label><input type="radio" name="q2" value="A">A. 球谱（sphere spectrum）</label>　　<label><input type="radio" name="q2" value="B">B. Thom 谱</label>　　<label><input type="radio" name="q2" value="C">C. 复 K 理论</label></div>
+    <p class="q">Q3. 紧接着讲的第二类特殊谱，要求把 Eₙ 限制成什么？</p>
+    <div class="opt" id="q3"><label><input type="radio" name="q3" value="A">A. 流形</label>　　<label><input type="radio" name="q3" value="B">B. 有限集</label>　　<label><input type="radio" name="q3" value="C">C. CW 复形</label></div>
+    <div class="row"><label>这段我听懂了</label>
+      <span class="scale" id="r1"><label><input type="radio" name="r1" value="1"><span>1</span></label><label><input type="radio" name="r1" value="2"><span>2</span></label><label><input type="radio" name="r1" value="3"><span>3</span></label><label><input type="radio" name="r1" value="4"><span>4</span></label><label><input type="radio" name="r1" value="5"><span>5</span></label><label><input type="radio" name="r1" value="6"><span>6</span></label><label><input type="radio" name="r1" value="7"><span>7</span></label></span>
+      <span style="font-size:12px;color:var(--mut)">1=完全没懂，7=基本听懂</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="seg-tag">段 2</div>
+    <p class="q">Q4. 按讲者说法，如何从三大模型范畴得到稳定同伦范畴？</p>
+    <div class="opt" id="q4"><label><input type="radio" name="q4" value="A">A. 反转弱等价</label>　　<label><input type="radio" name="q4" value="B">B. 只保留 CW 谱</label>　　<label><input type="radio" name="q4" value="C">C. 取直和</label></div>
+    <p class="q">Q5. 讲者说该同伦范畴在压积（smash product）下是？</p>
+    <div class="opt" id="q5"><label><input type="radio" name="q5" value="A">A. 加法范畴</label>　　<label><input type="radio" name="q5" value="B">B. 闭合对称幺半范畴</label>　　<label><input type="radio" name="q5" value="C">C. 单纯范畴</label></div>
+    <p class="q">Q6. 按讲者说法，三大模型范畴（对称谱/正交谱/Γ-谱）之间的关系是？</p>
+    <div class="opt" id="q6"><label><input type="radio" name="q6" value="A">A. 它们共享同一个稳定同伦范畴</label>　　<label><input type="radio" name="q6" value="B">B. 它们互不兼容</label>　　<label><input type="radio" name="q6" value="C">C. 只有一个模型是对的</label></div>
+    <div class="row"><label>这段我听懂了</label>
+      <span class="scale" id="r2"><label><input type="radio" name="r2" value="1"><span>1</span></label><label><input type="radio" name="r2" value="2"><span>2</span></label><label><input type="radio" name="r2" value="3"><span>3</span></label><label><input type="radio" name="r2" value="4"><span>4</span></label><label><input type="radio" name="r2" value="5"><span>5</span></label><label><input type="radio" name="r2" value="6"><span>6</span></label><label><input type="radio" name="r2" value="7"><span>7</span></label></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="display:block">
+      <label>开放题（选填）：两种字幕工具，哪种对你更有帮助？为什么？</label>
+      <textarea id="open"></textarea>
+    </div>
+  </div>
+
+  <button id="gen">生成回传结果（复制发给主试）</button>
+  <textarea id="out" readonly placeholder="点击上方按钮后，把这里的内容整段复制发给主试"></textarea>
+  <div class="warn" id="warn"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const val = n => { const e = document.querySelector(`input[name="${n}"]:checked`); return e ? e.value : ""; };
+// 远程模式：?no=3&s1=B&s2=C 可预填编号与条件
+const q = new URLSearchParams(location.search);
+if (q.get("no")) $("no").value = q.get("no");
+if (q.get("s1")) $("c1").value = q.get("s1");
+if (q.get("s2")) $("c2").value = q.get("s2");
+$("gen").onclick = () => {
+  const miss = [];
+  ["q1","q2","q3","q4","q5","q6","r1","r2"].forEach(n => { if (!val(n)) miss.push(n.toUpperCase()); });
+  if (!$("no").value.trim()) miss.push("编号");
+  if (!$("c1").value || !$("c2").value) miss.push("段条件");
+  if (miss.length) { $("warn").textContent = "还有未填项：" + miss.join("、"); $("out").value = ""; return; }
+  $("warn").textContent = "";
+  const line = [
+    $("no").value.trim(), $("c1").value, val("q1") + val("q2") + val("q3"), val("r1"),
+    $("c2").value, val("q4") + val("q5") + val("q6"), val("r2"),
+    $("open").value.replace(/[\n,]/g, " ")
+  ].join(",");
+  $("out").value = line + "\n年级：" + $("grade").value;
+};
+</script>
+</body>
+</html>
